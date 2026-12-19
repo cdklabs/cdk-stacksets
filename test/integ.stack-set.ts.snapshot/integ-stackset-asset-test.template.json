@@ -1,6 +1,6 @@
 {
  "Resources": {
-  "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512": {
+  "AssetBucketDeployment06d7e2743AwsCliLayerC5D54039": {
    "Type": "AWS::Lambda::LayerVersion",
    "Properties": {
     "Content": {
@@ -12,7 +12,7 @@
     "Description": "/opt/awscli/aws"
    }
   },
-  "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0CustomResource95864C0F": {
+  "AssetBucketDeployment06d7e2743CustomResourceCEC2E84D": {
    "Type": "Custom::CDKBucketDeployment",
    "Properties": {
     "ServiceToken": {
@@ -182,7 +182,7 @@
     "Handler": "index.handler",
     "Layers": [
      {
-      "Ref": "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512"
+      "Ref": "AssetBucketDeployment06d7e2743AwsCliLayerC5D54039"
      }
     ],
     "Role": {
@@ -236,8 +236,8 @@
    "DependsOn": [
     "AdminRoleDefaultPolicy1C2AB961",
     "AdminRole38563C57",
-    "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512",
-    "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0CustomResource95864C0F"
+    "AssetBucketDeployment06d7e2743AwsCliLayerC5D54039",
+    "AssetBucketDeployment06d7e2743CustomResourceCEC2E84D"
    ]
   },
   "AdminRole38563C57": {

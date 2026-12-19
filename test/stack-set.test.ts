@@ -1092,3 +1092,37 @@ describe('StackSet template asset object keys', () => {
     expectKeysMatchCopiedFileNames(templateKeys, sourceKeys);
   });
 });
+
+test('asset bucket deployment layer ids stay short with long stack names', () => {
+  const app = new App({
+    context: {
+      [cxapi.ASSET_RESOURCE_METADATA_ENABLED_CONTEXT]: true,
+    },
+  });
+  const stack = new Stack(app, 'ManagementCdkStackDeployTestStack');
+  const assetBuckets = [s3.Bucket.fromBucketName(stack, 'AssetBucket', 'integ-assets')];
+  const stackSetStacks = ['TestStackSetStack', 'OtherTestStackSetStack'].map(
+    id => new LambdaStackSet(stack, id, { assetBuckets, assetBucketPrefix: 'prefix' }),
+  );
+
+  new StackSet(stack, 'StackSet', {
+    target: StackSetTarget.fromAccounts({
+      regions: ['us-east-1'],
+      accounts: ['11111111111'],
+    }),
+    template: StackSetTemplate.fromStackSetStack(stackSetStacks[0]),
+    capabilities: [Capability.IAM, Capability.NAMED_IAM],
+  });
+
+  const template = Template.fromStack(stack);
+  template.resourceCountIs('Custom::CDKBucketDeployment', 2);
+  // the layer is named after its logical id, and its ARN must stay within Lambda's 140 characters
+  const layerIds = Object.keys(template.findResources('AWS::Lambda::LayerVersion'));
+  expect(layerIds).toHaveLength(2);
+  for (const layerId of layerIds) {
+    expect(layerId.length).toBeLessThanOrEqual(64);
+  }
+  // the StackSet still waits for the asset deployment
+  const [stackSet] = Object.values(template.findResources('AWS::CloudFormation::StackSet'));
+  expect(stackSet.DependsOn).toEqual(expect.arrayContaining([expect.stringMatching(/^AssetBucketDeployment0[0-9a-f]{8}CustomResource/)]));
+});

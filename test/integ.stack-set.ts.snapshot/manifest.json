@@ -1,5 +1,5 @@
 {
-  "version": "54.0.0",
+  "version": "55.0.0",
   "artifacts": {
     "integ-stack-set-support.assets": {
       "type": "cdk:asset-manifest",
@@ -139,7 +139,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/52ddc174f66e627df9811dfb074340d6a7e6a96f73e24f6c2b93e1a8a5af659d.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/24fbe08d43d9e3f2e075575ce399e5985075cd6f6b3c3a6314c0f08a4d381ae2.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -162,16 +162,16 @@
             "data": "[WARNING] Bucket Policy Permissions cannot be added to referenced Bucket. Please make sure your bucket has the correct permissions"
           }
         ],
-        "/integ-stackset-asset-test/integstacksetassettestassetstacksetB1BE16AD-AssetBucketDeployment-0/AwsCliLayer/Resource": [
+        "/integ-stackset-asset-test/AssetBucketDeployment0-6d7e2743/AwsCliLayer/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512"
+            "data": "AssetBucketDeployment06d7e2743AwsCliLayerC5D54039"
           }
         ],
-        "/integ-stackset-asset-test/integstacksetassettestassetstacksetB1BE16AD-AssetBucketDeployment-0/CustomResource/Default": [
+        "/integ-stackset-asset-test/AssetBucketDeployment0-6d7e2743/CustomResource/Default": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0CustomResource95864C0F"
+            "data": "AssetBucketDeployment06d7e2743CustomResourceCEC2E84D"
           }
         ],
         "/integ-stackset-asset-test/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource": [
@@ -220,6 +220,24 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "CheckBootstrapVersion"
+          }
+        ],
+        "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0AwsCliLayerC5715512",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
+            ]
+          }
+        ],
+        "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0CustomResource95864C0F": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "integstacksetassettestassetstacksetB1BE16ADAssetBucketDeployment0CustomResource95864C0F",
+            "trace": [
+              "!!DESTRUCTIVE_CHANGES: WILL_DESTROY"
+            ]
           }
         ]
       },
@@ -280,5 +298,5 @@
       }
     }
   },
-  "minimumCliVersion": "2.1143.0"
+  "minimumCliVersion": "2.1149.0"
 }

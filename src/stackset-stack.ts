@@ -111,7 +111,10 @@ export class StackSetStackSynthesizer extends StackSynthesizer {
               ' referenced Bucket. Please make sure your bucket has the correct permissions');
         }
 
-        const bucketDeploymentConstructName = `${Names.uniqueId(this.boundStack)}-AssetBucketDeployment-${index}`;
+        // Keep the id short: the BucketDeployment's AwsCliLayer is named after its logical id,
+        // and a long one pushes the layer ARN over Lambda's 140 character limit.
+        const pathHash = crypto.createHash('sha256').update(this.boundStack.node.path).digest('hex').slice(0, 8);
+        const bucketDeploymentConstructName = `AssetBucketDeployment${index}-${pathHash}`;
 
         fileAssetResourceNames.push(bucketDeploymentConstructName);
 
