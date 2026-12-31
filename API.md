@@ -1455,6 +1455,11 @@ This can be
 used to deploy the StackSet to additional AWS accounts that exist in a
 different OU than what has been provided in `organizationalUnits`
 
+Note: When combined with `DeploymentType.serviceManaged()`, this renders
+`AccountFilterType: UNION` in CloudFormation, which the
+`AWS::CloudFormation::StackSet` resource handler may reject during
+deployment. See https://github.com/cdklabs/cdk-stacksets/issues/694.
+
 ---
 
 ##### `excludeAccounts`<sup>Optional</sup> <a name="excludeAccounts" id="cdk-stacksets.OrganizationsTargetOptions.property.excludeAccounts"></a>

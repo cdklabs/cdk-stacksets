@@ -5,7 +5,7 @@ import {
   aws_lambda as lambda, aws_s3 as s3, aws_iam as iam, aws_s3_assets as s3_assets,
 } from 'aws-cdk-lib';
 
-import { Template } from 'aws-cdk-lib/assertions';
+import { Annotations, Match, Template } from 'aws-cdk-lib/assertions';
 import { AwsCustomResource, AwsCustomResourcePolicy, PhysicalResourceId } from 'aws-cdk-lib/custom-resources';
 import * as cxapi from 'aws-cdk-lib/cx-api';
 import { Construct } from 'constructs';
@@ -382,6 +382,69 @@ test('fromOrganizations with additionalAccounts', () => {
       },
     }],
   });
+
+  Annotations.fromStack(stack).hasWarning(
+    '/Default/StackSet',
+    Match.stringLikeRegexp('AccountFilterType: UNION.*issues/694'),
+  );
+});
+
+test('addTarget warns when additionalAccounts is combined with serviceManaged', () => {
+  const app = new App();
+  const stack = new Stack(app);
+
+  const stackSet = new StackSet(stack, 'StackSet', {
+    deploymentType: DeploymentType.serviceManaged({
+      delegatedAdmin: false,
+      autoDeployEnabled: false,
+    }),
+    template: StackSetTemplate.fromStackSetStack(new StackSetStack(stack, 'Stack')),
+  });
+
+  stackSet.addTarget(StackSetTarget.fromOrganizationalUnits({
+    regions: ['us-east-1'],
+    organizationalUnits: ['ou-1111111'],
+    additionalAccounts: ['222222222222'],
+  }));
+
+  Annotations.fromStack(stack).hasWarning(
+    '/Default/StackSet',
+    Match.stringLikeRegexp('AccountFilterType: UNION.*issues/694'),
+  );
+});
+
+test('fromOrganizations with additionalAccounts does not warn for selfManaged', () => {
+  const app = new App();
+  const stack = new Stack(app);
+
+  new StackSet(stack, 'StackSet', {
+    target: StackSetTarget.fromOrganizationalUnits({
+      regions: ['us-east-1'],
+      organizationalUnits: ['ou-1111111'],
+      additionalAccounts: ['222222222222'],
+    }),
+    deploymentType: DeploymentType.selfManaged(),
+    template: StackSetTemplate.fromStackSetStack(new StackSetStack(stack, 'Stack')),
+  });
+
+  Annotations.fromStack(stack).hasNoWarning('/Default/StackSet', Match.anyValue());
+});
+
+test('fromOrganizations with empty additionalAccounts does not warn for serviceManaged', () => {
+  const app = new App();
+  const stack = new Stack(app);
+
+  new StackSet(stack, 'StackSet', {
+    target: StackSetTarget.fromOrganizationalUnits({
+      regions: ['us-east-1'],
+      organizationalUnits: ['ou-1111111'],
+      additionalAccounts: [],
+    }),
+    deploymentType: DeploymentType.serviceManaged(),
+    template: StackSetTemplate.fromStackSetStack(new StackSetStack(stack, 'Stack')),
+  });
+
+  Annotations.fromStack(stack).hasNoWarning('/Default/StackSet', Match.anyValue());
 });
 
 test('fromOrganizations with excludeAccounts', () => {

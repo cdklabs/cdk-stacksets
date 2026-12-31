@@ -1,4 +1,5 @@
 import {
+  Annotations,
   aws_cloudformation as cfn,
   aws_iam as iam,
   IResource,
@@ -103,6 +104,11 @@ export interface OrganizationsTargetOptions extends TargetOptions {
    * A list of additional AWS accounts to deploy the StackSet to. This can be
    * used to deploy the StackSet to additional AWS accounts that exist in a
    * different OU than what has been provided in `organizationalUnits`
+   *
+   * Note: When combined with `DeploymentType.serviceManaged()`, this renders
+   * `AccountFilterType: UNION` in CloudFormation, which the
+   * `AWS::CloudFormation::StackSet` resource handler may reject during
+   * deployment. See https://github.com/cdklabs/cdk-stacksets/issues/694.
    *
    * @default - Stacks will only be deployed to accounts that exist in the
    * specified organizationalUnits
@@ -767,6 +773,16 @@ export class StackSet extends Resource implements IStackSet {
         }));
       }
     }
+    if (
+      this.permissionModel === PermissionModel.SERVICE_MANAGED &&
+      targetConfig.accountFilterType === AccountFilterType.UNION
+    ) {
+      Annotations.of(this).addWarningV2(
+        'cdk-stacksets:StackSet.unionAccountFilterType',
+        'Combining `additionalAccounts` with `DeploymentType.serviceManaged()` renders `AccountFilterType: UNION`, which the AWS::CloudFormation::StackSet resource handler may reject during deployment. See https://github.com/cdklabs/cdk-stacksets/issues/694.',
+      );
+    }
+
     this.stackInstances.push({
       regions: targetConfig.regions,
       parameterOverrides: targetConfig.parameterOverrides,
