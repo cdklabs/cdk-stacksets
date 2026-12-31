@@ -221,6 +221,8 @@ new StackSet(stack, 'StackSet', {
 
 This would deploy the StackSet to `account-1`, `account-2`, `account-4` & `account-5`.
 
+> **Note:** When combining `additionalAccounts` with `DeploymentType.serviceManaged()`, CDK synthesizes `DeploymentTargets.AccountFilterType: UNION`, which the `AWS::CloudFormation::StackSet` resource handler may reject during deployment (see [#694](https://github.com/cdklabs/cdk-stacksets/issues/694)). A synth-time warning (`cdk-stacksets:StackSet.unionAccountFilterType`) is emitted to alert you before deployment.
+
 ### StackSet permissions
 
 There are two modes for managing StackSet permissions (i.e. _where_ StackSets can deploy & _what_ resources they can create).
